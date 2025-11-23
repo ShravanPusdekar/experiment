@@ -27,44 +27,78 @@ api_router = APIRouter(prefix="/api")
 
 
 # Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
+class LoanInquiry(BaseModel):
+    model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    name: str
+    email: str
+    phone: str
+    loan_type: str
+    amount: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class LoanInquiryCreate(BaseModel):
+    name: str
+    email: str
+    phone: str
+    loan_type: str
+    amount: str
 
-# Add your routes to the router instead of directly to app
+class PartnerInquiry(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: str
+    phone: str
+    business_type: str
+    location: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class PartnerInquiryCreate(BaseModel):
+    name: str
+    email: str
+    phone: str
+    business_type: str
+    location: str
+
+# Routes
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "BHPL Loan Consultancy API"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
+@api_router.post("/loan-inquiry", response_model=LoanInquiry)
+async def create_loan_inquiry(input: LoanInquiryCreate):
+    inquiry_dict = input.model_dump()
+    inquiry_obj = LoanInquiry(**inquiry_dict)
     
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
+    doc = inquiry_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
     
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+    _ = await db.loan_inquiries.insert_one(doc)
+    return inquiry_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
+@api_router.post("/partner-inquiry", response_model=PartnerInquiry)
+async def create_partner_inquiry(input: PartnerInquiryCreate):
+    inquiry_dict = input.model_dump()
+    inquiry_obj = PartnerInquiry(**inquiry_dict)
     
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
+    doc = inquiry_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
     
-    return status_checks
+    _ = await db.partner_inquiries.insert_one(doc)
+    return inquiry_obj
+
+@api_router.get("/stats")
+async def get_stats():
+    # Mock statistics for now
+    return {
+        "loans_disbursed": "500+ Crores",
+        "franchisees": "150+",
+        "customers_served": "10,000+",
+        "cities": "50+"
+    }
 
 # Include the router in the main app
 app.include_router(api_router)
