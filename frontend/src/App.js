@@ -30,7 +30,7 @@ const Home = () => {
     };
     fetchStats();
 
-    // Add scroll-triggered animations
+    // Scroll animations
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -52,7 +52,6 @@ const Home = () => {
   const handleContactSubmit = async (e) => {
     e.preventDefault();
     try {
-      // You can add a contact endpoint later
       console.log('Contact form submitted:', contactForm);
       setContactSubmitted(true);
       setTimeout(() => {
@@ -79,24 +78,21 @@ const Home = () => {
 
   return (
     <div className="homepage">
-      {/* Animated Background */}
       <div className="animated-background">
         <div className="floating-shape shape-1"></div>
         <div className="floating-shape shape-2"></div>
-        <div className="floating-shape shape-3"></div>
-        <div className="floating-shape shape-4"></div>
       </div>
 
       {/* Header */}
-      <header className="header glass-header" data-testid="main-header">
+      <header className="header" data-testid="main-header">
         <div className="container header-content">
           <Link to="/" className="logo" data-testid="logo-link">
             <Building2 className="logo-icon" />
             <span className="logo-text">BHPL</span>
           </Link>
           <nav className="nav" data-testid="main-navigation">
-            <Link to="/loans" className="nav-link" data-testid="nav-loan-seeker">LOAN SEEKER</Link>
-            <Link to="/partners" className="nav-link" data-testid="nav-partnership">PARTNERSHIP</Link>
+            <Link to="/loans" className="nav-link" data-testid="nav-loan-seeker">Loan Seeker</Link>
+            <Link to="/partners" className="nav-link" data-testid="nav-partnership">Partnership</Link>
           </nav>
           <div className="utility-links">
             <a 
@@ -106,7 +102,7 @@ const Home = () => {
               className="utility-link utility-link-primary" 
               data-testid="franchise-join-btn"
             >
-              🏢 Join as Franchise
+              Join as Franchise
             </a>
             <a 
               href="https://play.google.com/store/apps/details?id=com.bhpl.app" 
@@ -115,24 +111,27 @@ const Home = () => {
               className="utility-link utility-link-secondary" 
               data-testid="connector-join-btn"
             >
-              📱 Join as Connector
+              Join as Connector
             </a>
           </div>
         </div>
       </header>
 
-      {/* Hero Section - Dual CTA */}
+      {/* Hero Section */}
       <section className="hero-section" data-testid="hero-section">
         <div className="hero-content">
-          <div className="hero-text-center animate-on-scroll">
-            <h1 className="hero-headline" data-testid="hero-headline">Your Partner in Finance and Business Growth.</h1>
-            <p className="hero-subheadline" data-testid="hero-subheadline">Find the right loan or build your financial franchise with BHPL.</p>
+          <div className="hero-text-center">
+            <h1 className="hero-headline" data-testid="hero-headline">
+              Your Partner in Finance and Business Growth.
+            </h1>
+            <p className="hero-subheadline" data-testid="hero-subheadline">
+              Find the right loan or build your financial franchise with BHPL.
+            </p>
           </div>
           
           <div className="dual-cta-container">
             {/* CTA 1 - Loan Seeker */}
-            <div className="cta-card glass-card cta-loan animate-on-scroll" data-testid="cta-loan-seeker" style={{ animationDelay: '0.1s' }}>
-              <div className="card-glow"></div>
+            <div className="cta-card" data-testid="cta-loan-seeker">
               <div className="cta-icon-wrapper">
                 <TrendingUp className="cta-icon" />
               </div>
@@ -165,8 +164,7 @@ const Home = () => {
             </div>
 
             {/* CTA 2 - Partner Network */}
-            <div className="cta-card glass-card cta-partner animate-on-scroll" data-testid="cta-partner-network" style={{ animationDelay: '0.2s' }}>
-              <div className="card-glow"></div>
+            <div className="cta-card" data-testid="cta-partner-network">
               <div className="cta-icon-wrapper">
                 <Users className="cta-icon" />
               </div>
@@ -201,14 +199,14 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Trust Signals - Bank Logos */}
+      {/* Trust Section */}
       <section className="trust-section animate-on-scroll" data-testid="trust-section">
         <div className="container">
-          <p className="trust-slogan" data-testid="trust-slogan">Elevating Loan Finance through Digital Partnership.</p>
+          <p className="trust-slogan" data-testid="trust-slogan">Trusted Partners</p>
           <h2 className="section-title">Our Banking Partners</h2>
           <div className="bank-logos-grid">
             {bankLogos.map((bank, index) => (
-              <div key={index} className="bank-logo-card glass-card" data-testid={`bank-logo-${index}`} style={{ animationDelay: `${index * 0.1}s` }}>
+              <div key={index} className="bank-logo-card" data-testid={`bank-logo-${index}`}>
                 <div className="bank-logo-placeholder" style={{ backgroundColor: bank.color }}>
                   <span className="bank-name">{bank.name}</span>
                 </div>
@@ -223,19 +221,19 @@ const Home = () => {
         <section className="stats-section animate-on-scroll" data-testid="stats-section">
           <div className="container">
             <div className="stats-grid">
-              <div className="stat-card glass-card-dark" data-testid="stat-loans-disbursed">
+              <div className="stat-card" data-testid="stat-loans-disbursed">
                 <div className="stat-number">{stats.loans_disbursed}</div>
                 <div className="stat-label">Loans Disbursed</div>
               </div>
-              <div className="stat-card glass-card-dark" data-testid="stat-franchisees">
+              <div className="stat-card" data-testid="stat-franchisees">
                 <div className="stat-number">{stats.franchisees}</div>
                 <div className="stat-label">Active Franchisees</div>
               </div>
-              <div className="stat-card glass-card-dark" data-testid="stat-customers">
+              <div className="stat-card" data-testid="stat-customers">
                 <div className="stat-number">{stats.customers_served}</div>
                 <div className="stat-label">Customers Served</div>
               </div>
-              <div className="stat-card glass-card-dark" data-testid="stat-cities">
+              <div className="stat-card" data-testid="stat-cities">
                 <div className="stat-number">{stats.cities}</div>
                 <div className="stat-label">Cities Covered</div>
               </div>
@@ -251,7 +249,7 @@ const Home = () => {
             <div className="contact-info">
               <h2 className="section-title text-left">Get in Touch</h2>
               <p className="contact-description">
-                Have questions? We're here to help you find the perfect financial solution.
+                Have questions? We're here to help you find the perfect financial solution for your needs.
               </p>
               <div className="contact-details">
                 <div className="contact-detail-item">
@@ -284,7 +282,7 @@ const Home = () => {
               </div>
             </div>
 
-            <div className="contact-form-wrapper glass-card" data-testid="contact-form-wrapper">
+            <div className="contact-form-wrapper" data-testid="contact-form-wrapper">
               {!contactSubmitted ? (
                 <form onSubmit={handleContactSubmit} className="contact-form">
                   <div className="form-row">
@@ -359,7 +357,7 @@ const Home = () => {
       </section>
 
       {/* Footer */}
-      <footer className="footer glass-footer" data-testid="main-footer">
+      <footer className="footer" data-testid="main-footer">
         <div className="container">
           <div className="footer-content">
             <div className="footer-section">
@@ -434,7 +432,7 @@ const LoansPage = () => {
         <div className="floating-shape shape-2"></div>
       </div>
 
-      <header className="header glass-header" data-testid="loans-header">
+      <header className="header" data-testid="loans-header">
         <div className="container header-content">
           <Link to="/" className="logo" data-testid="loans-logo-link">
             <Building2 className="logo-icon" />
@@ -457,7 +455,7 @@ const LoansPage = () => {
           </div>
 
           {!submitted ? (
-            <div className="form-container glass-card" data-testid="loan-form-container">
+            <div className="form-container" data-testid="loan-form-container">
               <form onSubmit={handleSubmit} className="inquiry-form">
                 <div className="form-group">
                   <label htmlFor="name" className="form-label">Full Name *</label>
@@ -535,7 +533,7 @@ const LoansPage = () => {
               </form>
             </div>
           ) : (
-            <div className="success-message glass-card" data-testid="loan-form-success">
+            <div className="success-message" data-testid="loan-form-success">
               <CheckCircle className="success-icon" />
               <h2>Thank You!</h2>
               <p>Your loan inquiry has been submitted successfully. Our team will contact you shortly.</p>
@@ -547,7 +545,7 @@ const LoansPage = () => {
         </div>
       </div>
 
-      <footer className="footer glass-footer" data-testid="loans-footer">
+      <footer className="footer" data-testid="loans-footer">
         <div className="container">
           <div className="footer-bottom">
             <p>&copy; 2025 BHPL Loan Consultancy Services. All rights reserved.</p>
@@ -591,7 +589,7 @@ const PartnersPage = () => {
         <div className="floating-shape shape-2"></div>
       </div>
 
-      <header className="header glass-header" data-testid="partners-header">
+      <header className="header" data-testid="partners-header">
         <div className="container header-content">
           <Link to="/" className="logo" data-testid="partners-logo-link">
             <Building2 className="logo-icon" />
@@ -614,7 +612,7 @@ const PartnersPage = () => {
           </div>
 
           {!submitted ? (
-            <div className="form-container glass-card" data-testid="partner-form-container">
+            <div className="form-container" data-testid="partner-form-container">
               <form onSubmit={handleSubmit} className="inquiry-form">
                 <div className="form-group">
                   <label htmlFor="name" className="form-label">Full Name *</label>
@@ -690,7 +688,7 @@ const PartnersPage = () => {
               </form>
             </div>
           ) : (
-            <div className="success-message glass-card" data-testid="partner-form-success">
+            <div className="success-message" data-testid="partner-form-success">
               <CheckCircle className="success-icon" />
               <h2>Welcome to BHPL!</h2>
               <p>Your partnership inquiry has been submitted successfully. Our team will contact you shortly.</p>
@@ -702,7 +700,7 @@ const PartnersPage = () => {
         </div>
       </div>
 
-      <footer className="footer glass-footer" data-testid="partners-footer">
+      <footer className="footer" data-testid="partners-footer">
         <div className="container">
           <div className="footer-bottom">
             <p>&copy; 2025 BHPL Loan Consultancy Services. All rights reserved.</p>
